@@ -7,7 +7,7 @@ public class Riad
 
     public static void message()
     {
-        System.out.println("This is Mahir. This is a second test");
+        System.out.println("This is Mahir. This is a third test");
     }
 
 }
