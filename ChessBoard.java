@@ -77,7 +77,7 @@ public class ChessBoard
 
         board[startingRow][startingCol] = '.';
 
-        board[startingRow][startingCol] = pieceToMove;
+        board[destinationRow][destinationCol] = pieceToMove;
 
     }
 
