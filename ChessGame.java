@@ -1,0 +1,61 @@
+// The main class that represents a chess game: the board, its pieces, and the game state.
+
+public class ChessGame {
+    // Chess board is 8x8 (0-7 for both rows and columns)
+    private final int SIZE = 8;
+    private final int BLACK_START = 0;
+    private final int WHITE_START = this.SIZE - 1;
+
+    // 2D array for the chess board (null represents an empty square)
+    private final Piece[][] board = new Piece[this.SIZE][this.SIZE];
+
+    // Constructor for a new chess board, initialising the board with all pieces in
+    // their starting positions
+    public ChessGame() {
+        for (boolean isWhite : new boolean[] { false, true }) {
+            // Determine the starting rows for pawns and back row pieces
+            int backRow = isWhite ? this.WHITE_START : this.BLACK_START;
+            int pawnRow = isWhite ? this.WHITE_START - 1 : this.BLACK_START + 1;
+
+            // Create pawns on the second row for each color
+            for (int col = 0; col < this.SIZE; col++) {
+                this.board[pawnRow][col] = new Pawn(pawnRow, col, isWhite);
+            }
+
+            // Create the back row pieces for each color
+            // (Re-enable after implementing other piece classes)
+
+            // this.board[backRow][0] = new Rook(backRow, 0, isWhite);
+            // this.board[backRow][1] = new Knight(backRow, 1, isWhite);
+            // this.board[backRow][2] = new Bishop(backRow, 2, isWhite);
+            // this.board[backRow][3] = new Queen(backRow, 3, isWhite);
+            // this.board[backRow][4] = new King(backRow, 4, isWhite);
+            // this.board[backRow][5] = new Bishop(backRow, 5, isWhite);
+            // this.board[backRow][6] = new Knight(backRow, 6, isWhite);
+            // this.board[backRow][7] = new Rook(backRow, 7, isWhite);
+        }
+    }
+
+    public static void main(String[] args) {
+        ChessGame game = new ChessGame();
+        game.displayBoard();
+    }
+
+    // Method to print out the chess board into the terminal
+    public void displayBoard() {
+        for (int row = 0; row < this.SIZE; row++) {
+            for (int col = 0; col < this.SIZE; col++) {
+                Piece piece = this.board[row][col];
+
+                if (piece == null) {
+                    System.out.print(". ");
+                } else {
+                    System.out.print(piece.getFormattedSymbol() + " ");
+                }
+            }
+
+            System.out.println();
+        }
+    }
+
+}
