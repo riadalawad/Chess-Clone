@@ -25,15 +25,46 @@ public class ChessBoard
 
     public static void startingBoard(char[][] board)
     {
+        // Ensuring all board locations have '.' to represent an empty sqaure
+        for (int row = 0; row < 8; row++)
+        {
+            for (int col = 0; col < 8; col++)
+            {
+                board[row][col] = '.';
+            }
+        }
+
+        // Initialising the black pawns
         for (int col = 0; col < 8; col++)
         {
             board[1][col] = 'p';
         }
 
+        // Initialising the white pawns
         for (int col = 0; col < 8; col++)
         {
             board[6][col] = 'P';
         }
+
+        // Initialising the black back rank units
+        board[0][0] = 'r';
+        board[0][1] = 'h';
+        board[0][2] = 'b';
+        board[0][3] = 'q';
+        board[0][4] = 'k';
+        board[0][5] = 'b';
+        board[0][6] = 'h';
+        board[0][7] = 'r';
+
+        // Initialising the white back rank units
+        board[7][0] = 'R';
+        board[7][1] = 'H';
+        board[7][2] = 'B';
+        board[7][3] = 'Q';
+        board[7][4] = 'K';
+        board[7][5] = 'B';
+        board[7][6] = 'H';
+        board[7][7] = 'R';
     }
 }
 
