@@ -1,7 +1,5 @@
-public class ChessBoard
-{
-    public static void main(String[] args)
-    {   
+public class ChessBoard {
+    public static void main(String[] args) {
         // Declaring a 2D array for the chess board
         char[][] board = new char[8][8];
 
@@ -10,12 +8,9 @@ public class ChessBoard
     }
 
     // Method to print out the chess board into the terminal
-    public static void displayBoard(char[][] board)
-    {   
-        for (int row = 0; row < 8; row++)
-        {
-            for (int col = 0; col < 8; col++)
-            {
+    public static void displayBoard(char[][] board) {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
                 System.out.print(board[row][col] + " ");
             }
 
@@ -24,26 +19,21 @@ public class ChessBoard
     }
 
     // Starting chess board position
-    public static void startingBoard(char[][] board)
-    {
+    public static void startingBoard(char[][] board) {
         // Ensuring all board locations have '.' to represent an empty sqaure
-        for (int row = 0; row < 8; row++)
-        {
-            for (int col = 0; col < 8; col++)
-            {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
                 board[row][col] = '.';
             }
         }
 
         // Initialising the black pawns
-        for (int col = 0; col < 8; col++)
-        {
+        for (int col = 0; col < 8; col++) {
             board[1][col] = 'p';
         }
 
         // Initialising the white pawns
-        for (int col = 0; col < 8; col++)
-        {
+        for (int col = 0; col < 8; col++) {
             board[6][col] = 'P';
         }
 
@@ -68,8 +58,3 @@ public class ChessBoard
         board[7][7] = 'R';
     }
 }
-
-
-
-
-
