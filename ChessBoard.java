@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class ChessBoard
 {
     public static void main(String[] args)
@@ -67,9 +69,16 @@ public class ChessBoard
         board[7][6] = 'K';
         board[7][7] = 'R';
     }
+
+    // Method to move a piece
+    public static void movePiece(char[][] board, int startingRow, int startingCol, int destinationRow, int destinationCol)
+    {
+        char pieceToMove = board[startingRow][startingCol];
+
+        board[startingRow][startingCol] = '.';
+
+        board[startingRow][startingCol] = pieceToMove;
+
+    }
+
 }
-
-
-
-
-
