@@ -23,6 +23,7 @@ public class ChessBoard
         }
     }
 
+    // Starting chess board position
     public static void startingBoard(char[][] board)
     {
         // Ensuring all board locations have '.' to represent an empty sqaure
