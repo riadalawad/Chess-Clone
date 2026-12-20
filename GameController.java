@@ -9,8 +9,28 @@ public class GameController
         this.whiteTurn = true;
     }
 
-    public boolean attemptMove(int startRow, int startCol, int newRow, int newCol)
+    public boolean attemptMove(Move move)
     {
+
+        Position start = move.getStart();
+        Position end = move.getEnd();
+
+        int startRow = start.getRow();
+        int startCol = start.getCol();
+
+        int newRow = end.getRow();
+        int newCol = end.getCol();
+
+        if ((startRow < 0) || (startRow > 7) || (startCol < 0) || (startCol > 7))
+        {
+            return false;
+        }
+
+        if ((newRow < 0) || (newRow > 7) || (newCol < 0) || (newCol > 7))
+        {
+            return false;
+        }
+
         Piece piece = game.getPieceAt(startRow, startCol);
         Piece destinationPiece = game.getPieceAt(newRow, newCol);
 
@@ -25,6 +45,11 @@ public class GameController
         }
 
         if ((destinationPiece != null) && (piece.getIsWhite() == destinationPiece.getIsWhite()))
+        {
+            return false;
+        }
+
+        if (!game.isMovePatternValid(piece, end))
         {
             return false;
         }
