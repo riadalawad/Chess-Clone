@@ -59,4 +59,10 @@ public class ChessGame {
         }
     }
 
+    // Method to return peice location
+    public Piece getPieceAt(int row, int col)
+    {
+        return this.board[row][col];
+    }
+
 }
