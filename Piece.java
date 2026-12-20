@@ -2,16 +2,13 @@
 
 public abstract class Piece {
     private final String symbol;
+    private final Position pos;
     private final boolean isWhite;
 
-    private int row;
-    private int col;
-
     // Constructor for a new chess piece
-    public Piece(String symbol, int row, int col, boolean isWhite) {
+    public Piece(String symbol, Position pos, boolean isWhite) {
         this.symbol = symbol;
-        this.row = row;
-        this.col = col;
+        this.pos = pos;
         this.isWhite = isWhite;
     }
 
@@ -32,6 +29,5 @@ public abstract class Piece {
 
     // Subclasses will implement this method independently to determine if a move is
     // valid for its piece type
-    public abstract boolean isMoveValid(Piece[][] board, int newRow, int newCol);
-
+    public abstract boolean isMoveValid(Piece[][] board, Position pos);
 }
