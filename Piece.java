@@ -46,7 +46,7 @@ public abstract class Piece {
     public static setPosition(int row, int col)
     {
         this.row = row;
-        this.col = col
+        this.col = col;
     }
 
     // Subclasses will implement this method independently to determine if a move is
