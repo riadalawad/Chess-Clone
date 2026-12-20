@@ -43,7 +43,7 @@ public abstract class Piece {
     }
 
     // Setter method to update the piece's position
-    public setPosition(int row, int col)
+    public void setPosition(int row, int col)
     {
         this.row = row;
         this.col = col;
