@@ -70,4 +70,25 @@ public class ChessGame {
         return piece.isMoveValid(this.board, end);
     }
 
+    // Moves a piece from its starting position to its destination
+    public void movePiece(Position start, Position end)
+    {
+        int startRow = start.getRow();
+        int startCol = start.getCol();
+
+        int endRow = end.getRow();
+        int endCol = end.getCol();
+
+        Piece piece = this.board[startRow][startCol];
+
+        // Remove the piece from its starting square
+        this.board[startRow][startCol] = null;
+
+        // Place the piece on its destination square
+        this.board[endRow][endCol] = piece;
+
+        // Update the piece's own stored position
+        piece.setPosition(end);
+    }
+
 }
