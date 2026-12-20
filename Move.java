@@ -1,3 +1,5 @@
+// A class to represent a move in chess, defined by its starting and ending positions.
+
 public class Move {
     private Position start;
     private Position end;

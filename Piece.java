@@ -2,8 +2,9 @@
 
 public abstract class Piece {
     private final String symbol;
-    private final Position pos;
     private final boolean isWhite;
+
+    private Position pos;
 
     // Constructor for a new chess piece
     public Piece(String symbol, Position pos, boolean isWhite) {
@@ -27,26 +28,18 @@ public abstract class Piece {
         return this.isWhite;
     }
 
-    // Getter method to retrieve what row the piece is on
-    public int getRow()
-    {
-        return this.row;
-    }
-
-    // Getter method to retrieve what column the piece is on
-    public int getCol()
-    {
-        return this.col;
-    }
-
     // Setter method to update the piece's position
-    public void setPosition(int row, int col)
-    {
-        this.row = row;
-        this.col = col;
+    public void setPosition(Position pos) {
+        this.pos = pos;
+    }
+
+    // Getter method to retrieve the piece's position
+    public Position getPosition() {
+        return this.pos;
     }
 
     // Subclasses will implement this method independently to determine if a move is
     // valid for its piece type
-    public abstract boolean isMoveValid(Piece[][] board, Position pos);
+    public abstract boolean isMoveValid(Piece[][] board, Position newPos);
+
 }

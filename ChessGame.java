@@ -19,20 +19,21 @@ public class ChessGame {
 
             // Create pawns on the second row for each color
             for (int col = 0; col < this.SIZE; col++) {
-                this.board[pawnRow][col] = new Pawn(pawnRow, col, isWhite);
+                Position pos = new Position(pawnRow, col);
+                this.board[pawnRow][col] = new Pawn(pos, isWhite);
             }
 
             // Create the back row pieces for each color
             // (Re-enable after implementing other piece classes)
 
-            // this.board[backRow][0] = new Rook(backRow, 0, isWhite);
-            // this.board[backRow][1] = new Knight(backRow, 1, isWhite);
-            // this.board[backRow][2] = new Bishop(backRow, 2, isWhite);
-            // this.board[backRow][3] = new Queen(backRow, 3, isWhite);
-            // this.board[backRow][4] = new King(backRow, 4, isWhite);
-            // this.board[backRow][5] = new Bishop(backRow, 5, isWhite);
-            // this.board[backRow][6] = new Knight(backRow, 6, isWhite);
-            // this.board[backRow][7] = new Rook(backRow, 7, isWhite);
+            // this.board[backRow][0] = new Rook(new Position(backRow, 0), isWhite);
+            // this.board[backRow][1] = new Knight(new Position(backRow, 1), isWhite);
+            // this.board[backRow][2] = new Bishop(new Position(backRow, 2), isWhite);
+            // this.board[backRow][3] = new Queen(new Position(backRow, 3), isWhite);
+            // this.board[backRow][4] = new King(new Position(backRow, 4), isWhite);
+            // this.board[backRow][5] = new Bishop(new Position(backRow, 5), isWhite);
+            // this.board[backRow][6] = new Knight(new Position(backRow, 6), isWhite);
+            // this.board[backRow][7] = new Rook(new Position(backRow, 7), isWhite);
         }
     }
 
