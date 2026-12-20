@@ -54,5 +54,10 @@ public class GameController
             return false;
         }
 
+        game.movePiece(start, end);
+
+        whiteTurn = !whiteTurn;
+
+        return true;
     }
 }
