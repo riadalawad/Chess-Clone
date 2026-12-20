@@ -16,27 +16,36 @@ public class Bishop extends Piece {
     public List<Position> getPseudoLegalMoves(Board board, Position pos) {
         List<Position> pseudoLegalMoves = new ArrayList<>();
         int[] offset = {1, -1};
+
         for (int i = 0; i < offset.length; i++) {
             for (int j = 0; j < offset.length; j++) {
+
                 int layer = 1;
-                Position newPos = new Position(pos.getRow() + offset[i] * layer, pos.getCol() + offset[j] * layer); // get all diagonals
+
+                Position newPos = new Position(
+                    pos.getRow() + offset[i] * layer, 
+                    pos.getCol() + offset[j] * layer
+                );
+
                 while(board.checkInBounds(newPos)) {
-                    if (board.pieces[newPos.getRow()][newPos.getCol()] == null) {
+
+                    Piece piece = board.pieces[newPos.getRow()][newPos.getCol()];
+
+                    if (piece == null) {
                         pseudoLegalMoves.add(newPos);
                     } else {
-                        Piece piece = board.pieces[newPos.getRow()][newPos.getCol()];
-                        if (piece.getIsWhite() == this.getIsWhite()) {
-                            // same colour
-                            // ignore this piece 
-                        } else {
-                            // different colour
+                        if (piece.getIsWhite() != this.getIsWhite()) {
                             pseudoLegalMoves.add(newPos);
-                            //ignore every other preceding piece
                         }
                         break;
                     }
+
                     layer++;
-                    newPos = new Position(pos.getRow() + offset[i] * layer, pos.getCol() + offset[j] * layer);
+
+                    newPos = new Position(
+                        pos.getRow() + offset[i] * layer, 
+                        pos.getCol() + offset[j] * layer
+                    );
                 }
             }
         }
