@@ -49,7 +49,7 @@ public class GameController
             return false;
         }
 
-        if (!piece.isMoveValid(board, end))
+        if (!game.isMovePatternValid(piece, end))
         {
             return false;
         }
