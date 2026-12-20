@@ -14,38 +14,30 @@ public class Bishop extends Piece {
 
     @Override
     public List<Position> getPseudoLegalMoves(Board board, Position pos) {
-        List<Position> pseudoLegalMoves = new ArrayList<>();
+        List<Position> pseudoLegalMoves = new ArrayList<>(); // Stores all possible possitions for the bishop without considering if the king will be in check by moving to that position
         int[] offset = {1, -1};
-
         for (int i = 0; i < offset.length; i++) {
             for (int j = 0; j < offset.length; j++) {
-
-                int layer = 1;
-
-                Position newPos = new Position(
-                    pos.getRow() + offset[i] * layer, 
-                    pos.getCol() + offset[j] * layer
-                );
-
-                while(board.checkInBounds(newPos)) {
+                int count = 1; // Keeps track of how far we are along the diagonal.
+                Position newPos = new Position(pos.getRow() + offset[i] * count, pos.getCol() + offset[j] * count); // Create a new position
+                while(board.checkInBounds(newPos)) { 
 
                     Piece piece = board.pieces[newPos.getRow()][newPos.getCol()];
-
+                    
                     if (piece == null) {
+                        // If there is no piece at that position, then moving the bishop to that position is legal
                         pseudoLegalMoves.add(newPos);
                     } else {
                         if (piece.getIsWhite() != this.getIsWhite()) {
+                            // If there is a piece of the opposite colour at that position, then the position is legal to move to (attacking the piece with the bishop).
                             pseudoLegalMoves.add(newPos);
+                        } else {
+                            // If there is a piece of the same colour at that position, then do nothing.
                         }
-                        break;
+                        break; // Break out of the while loop to stop adding positions along this diagonal because the bishop cannot jump over pieces.
                     }
-
-                    layer++;
-
-                    newPos = new Position(
-                        pos.getRow() + offset[i] * layer, 
-                        pos.getCol() + offset[j] * layer
-                    );
+                    count++;
+                    newPos = new Position(pos.getRow() + offset[i] * count, pos.getCol() + offset[j] * count); // Update the position further along the diagonal
                 }
             }
         }
