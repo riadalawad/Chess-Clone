@@ -3,10 +3,12 @@
 public class Position {
     private final int row;
     private final int col;
+    private boolean occupied;
 
     public Position(int row, int col) {
         this.row = row;
         this.col = col;
+        this.occupied=false;
     }
 
     // Getter method for position row
@@ -17,5 +19,12 @@ public class Position {
     // Getter method for position column
     public int getCol() {
         return this.col;
+    }
+    public boolean getOccupied(){
+        return this.occupied;
+    }
+    public void setOccupied(boolean newValue){
+        if(newValue) this.occupied=!newValue;
+        else this.occupied=newValue;
     }
 }

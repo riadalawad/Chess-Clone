@@ -7,7 +7,7 @@ public class Pawn extends Piece {
 
     // Piece-specific move validation logic
     @Override
-    public boolean isMoveValid(Piece[][] board, Position pos) {
-        return false; // Placeholder for actual pawn move validation logic
+    public boolean isMoveValid(Piece[][] board, Position pos, Position newPos) {
+        
     }
 }

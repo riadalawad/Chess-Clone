@@ -65,4 +65,9 @@ public class ChessGame {
         return this.board[row][col];
     }
 
+    public boolean isMovePatternValid(Piece piece, Position end)
+    {
+        return piece.isMoveValid(this.board, end);
+    }
+
 }
