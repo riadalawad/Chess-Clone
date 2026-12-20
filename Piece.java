@@ -1,5 +1,7 @@
 // A super-class from which all chess pieces are derived.
 
+import java.util.List;
+
 public abstract class Piece {
     private final String symbol;
     private final boolean isWhite;
@@ -42,4 +44,6 @@ public abstract class Piece {
     // valid for its piece type
     public abstract boolean isMoveValid(Piece[][] board, Position newPos);
 
+    public abstract List<Position> getPseudoLegalMoves(Piece[][] board, Position pos);
+    
 }
