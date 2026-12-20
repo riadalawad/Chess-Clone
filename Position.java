@@ -1,17 +1,21 @@
-public class Position {
-    private int row;
-    private int column;
+// A class to represent a position on the chess board, defined by its row and column indices.
 
-    public Position(int row, int column) {
+public class Position {
+    private final int row;
+    private final int col;
+
+    public Position(int row, int col) {
         this.row = row;
-        this.column = column;
+        this.col = col;
     }
 
+    // Getter method for position row
     public int getRow() {
         return this.row;
     }
 
+    // Getter method for position column
     public int getCol() {
-        return this.column;
+        return this.col;
     }
 }
